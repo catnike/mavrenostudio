@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Полдень — запись в студию красоты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F1F4EC; --surface:#FFFFFF; --ink:#17211B; --muted:#667268; --line:#DAE0D3; --soft:#E5EADD;
+  --sun:#F4B41A; --on-sun:#241B00; --leaf:#1F5A41; --danger:#B3261E;
+  --display:"Tenor Sans","Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --safe-b:max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px));
+  --safe-t:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0F1512; --surface:#18211C; --ink:#EBF0E8; --muted:#8C988F; --line:#29352D; --soft:#202B25;
+    --sun:#F6BE3C; --on-sun:#221900; --leaf:#7FCFA8; --danger:#FF8A80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0F1512; --surface:#18211C; --ink:#EBF0E8; --muted:#8C988F; --line:#29352D; --soft:#202B25;
+  --sun:#F6BE3C; --on-sun:#221900; --leaf:#7FCFA8; --danger:#FF8A80;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:400 16px/1.45 var(--body);-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,p,ul{margin:0}
+ul{padding:0;list-style:none}
+.tnum{font-variant-numeric:tabular-nums}
+
+.app{max-width:480px;margin:0 auto;padding:calc(8px + var(--safe-t)) 20px calc(96px + var(--safe-b))}
+.app.has-cta{padding-bottom:calc(112px + var(--safe-b))}
+body.loading .app,body.loading .tabs{visibility:hidden}
+.splash{position:fixed;inset:0;display:grid;place-items:center;font:400 34px var(--display);color:var(--muted)}
+body:not(.loading) .splash{display:none}
+
+/* Шапка шага */
+.bar{display:flex;align-items:center;gap:8px;min-height:52px;margin:0 -8px 4px}
+.back{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.back svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar h1{font:400 22px/1.2 var(--display);flex:1}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:18px}
+.steps i{height:3px;border-radius:2px;background:var(--line)}
+.steps i.on{background:var(--ink)}
+.page-title{font:400 28px/1.15 var(--display);padding:14px 0 16px}
+
+/* Главная */
+.demo{font-size:13px;color:var(--muted);text-align:center;padding:6px 0 0}
+.hero{position:relative;text-align:center;padding:10px 0 8px}
+.hero-tag{color:var(--muted);font-size:15px}
+.arc{display:block;width:100%;height:auto;margin-top:-6px}
+.arc .path{fill:none;stroke:var(--muted);stroke-opacity:.55;stroke-width:1.5;stroke-dasharray:1.5 6;stroke-linecap:round}
+.arc .ground{stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}
+.arc .sun{fill:var(--sun)}
+.arc .sun.off{fill:var(--bg);stroke:var(--muted);stroke-width:1.5}
+.arc text{fill:var(--muted);font:400 12px var(--body)}
+.brand{position:absolute;left:0;right:0;bottom:25%;font:400 clamp(40px,13vw,56px)/1 var(--display);letter-spacing:.01em}
+.hero-open{font-weight:500;margin-top:2px}
+.next{display:block;width:100%;background:var(--surface);border-radius:20px;padding:16px 18px;margin-top:18px}
+.next span{display:block}
+.next-k{color:var(--muted);font-size:14px}
+.next-v{font:400 22px/1.25 var(--display);margin-top:2px}
+.next-s{font-size:15px;margin-top:2px}
+
+.primary{display:block;width:100%;min-height:56px;border-radius:16px;background:var(--sun);color:var(--on-sun);font-weight:600;font-size:17px;text-align:center;padding:0 16px;margin-top:18px}
+.primary:disabled{opacity:.6}
+.secondary{display:block;width:100%;min-height:52px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600;text-align:center;padding:0 16px;margin-top:10px}
+.danger-btn{display:block;width:100%;min-height:52px;border-radius:16px;background:var(--danger);color:#fff;font-weight:600;text-align:center;margin-top:10px}
+:root[data-theme="dark"] .danger-btn{color:#2B0A07}
+.link{min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.primary:active,.secondary:active,.row:active,.slot:active,.day:active,.chip:active,.next:active{opacity:.7}
+
+.block{margin-top:30px}
+.block>h2{font:400 21px/1.2 var(--display);margin-bottom:6px}
+.note{color:var(--muted);font-size:14px}
+
+/* Списки: услуги и мастера */
+.list{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 0;border-bottom:1px solid var(--line);min-height:64px}
+.row-main{flex:1;min-width:0}
+.row-main b{display:block;font-weight:500}
+.row-main span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.row-side{flex:none;text-align:right}
+.row-side b{display:block;font-weight:600;white-space:nowrap}
+.row-side span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.row:disabled{opacity:.45}
+.ava{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;color:#17211B}
+.ava.any{background:var(--soft);color:var(--ink)}
+.ava.any svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 6px;padding:2px 20px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:20px;background:var(--surface);font-weight:500;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.cat{font:400 19px/1.2 var(--display);margin:20px 0 8px}
+.sel{color:var(--muted);font-size:15px;margin-bottom:14px}
+
+/* Дата и время */
+.month{font:400 19px var(--display);text-transform:capitalize;margin-bottom:10px}
+.days{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:2px 20px 14px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:52px;height:68px;border-radius:14px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.day span{font-size:13px;color:var(--muted)}
+.day b{font-weight:600;font-size:18px}
+.day.we span{color:var(--danger)}
+.day:disabled{background:transparent;opacity:.4}
+.day[aria-pressed="true"]{background:var(--ink)}
+.day[aria-pressed="true"] b,.day[aria-pressed="true"] span{color:var(--bg)}
+.part{color:var(--muted);font-size:14px;margin:14px 0 8px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{min-height:48px;border-radius:12px;background:var(--surface);font-weight:500;text-align:center;font-variant-numeric:tabular-nums}
+.slot[aria-pressed="true"]{background:var(--sun);color:var(--on-sun);font-weight:600}
+.empty{padding:26px 0;color:var(--muted)}
+
+/* Подтверждение и карточки записей */
+.card{background:var(--surface);border-radius:20px;padding:18px}
+.card+.card{margin-top:12px}
+.card-date{font:400 23px/1.2 var(--display)}
+.card-time{font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.kv{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
+.kv span{color:var(--muted);flex:none}
+.kv b{font-weight:500;text-align:right}
+.tag{display:inline-block;font-size:13px;font-weight:500;color:var(--leaf);margin-top:10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.actions button{min-height:46px;border-radius:12px;background:var(--bg);font-weight:500;text-align:center}
+.actions .warn{color:var(--danger)}
+.field{display:block;margin-top:16px}
+.field>span{display:block;font-weight:500;margin-bottom:6px;font-size:15px}
+.field input,.field textarea,.field select{width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);padding:12px 14px;font-size:16px;resize:none;appearance:none;-webkit-appearance:none}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inline{min-height:40px;margin-top:6px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.check{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:12px;font-weight:500}
+.check input{width:22px;height:22px;accent-color:var(--ink)}
+
+/* Готово */
+.done{text-align:center;padding-top:28px}
+.done svg{width:76px;height:76px}
+.done .disc{fill:var(--sun)}
+.done .tick{fill:none;stroke:var(--on-sun);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s .15s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h1{font:400 30px/1.15 var(--display);margin:16px 0 6px}
+.done .card{text-align:left;margin-top:22px}
+
+/* Салон */
+.info{border-top:1px solid var(--line)}
+.info div{padding:14px 0;border-bottom:1px solid var(--line)}
+.info span{display:block;color:var(--muted);font-size:14px}
+.info b{display:block;font-weight:500;margin-top:2px}
+.info a,.info button{display:inline-block;margin-top:6px;font-weight:500;text-decoration:underline;text-underline-offset:4px;min-height:32px}
+
+/* Расписание администратора */
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:4px 0 12px}
+.sum b{font:400 21px var(--display)}
+.adm{background:var(--surface);border-radius:16px;padding:14px 16px;margin-top:8px;display:grid;grid-template-columns:64px 1fr;gap:4px 12px}
+.adm-time{font-weight:600;font-variant-numeric:tabular-nums}
+.adm-time span{display:block;color:var(--muted);font-weight:400;font-size:14px}
+.adm-main b{display:block;font-weight:500}
+.adm-main span{display:block;color:var(--muted);font-size:14px;margin-top:1px}
+.adm-main a{font-weight:500}
+.adm-act{grid-column:2;display:flex;gap:16px;flex-wrap:wrap}
+.adm-act button{min-height:40px;font-weight:500;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.adm-act .warn{color:var(--danger)}
+.adm.is-block{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+
+/* Нижние панели */
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:var(--safe-b);z-index:5}
+.tabs-in{max-width:480px;margin:0 auto;display:flex}
+.tab{flex:1;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:12px;font-weight:500}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="page"]{color:var(--ink)}
+.cta{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 20px calc(12px + var(--safe-b));z-index:6}
+.cta .primary{max-width:440px;margin:0 auto}
+.scrim{position:fixed;inset:0;background:rgba(8,14,10,.5);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:480px;max-height:90%;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:22px 20px calc(20px + var(--safe-b));animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.sheet h2{font:400 23px/1.2 var(--display);margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:15px;z-index:30;width:max-content;max-width:calc(100% - 32px);text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.done .tick{stroke-dashoffset:0}}
+</style>
+</head>
+<body class="loading">
+<div class="splash">Полдень</div>
+<div class="app" id="app">
+  <aside style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px"><a href="index.html">← К проекту</a><span>Интерактивное демо</span></aside>
+  <header class="bar" id="bar" hidden>
+    <button class="back" data-act="back" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 id="barTitle"></h1>
+  </header>
+  <div class="steps" id="steps" hidden><i></i><i></i><i></i><i></i></div>
+  <main id="view"></main>
+</div>
+<div class="cta" id="cta" hidden><button class="primary" id="ctaBtn" data-act="submit"></button></div>
+<nav class="tabs" id="tabs">
+  <div class="tabs-in">
+    <button class="tab" data-act="tab" data-tab="book"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Запись</button>
+    <button class="tab" data-act="tab" data-tab="my"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Мои записи</button>
+    <button class="tab" data-act="tab" data-tab="salon"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0113 0C18.500 15.400 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>Салон</button>
+    <button class="tab" data-act="tab" data-tab="admin" id="adminTab" hidden><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Расписание</button>
+  </div>
+</nav>
+<div class="scrim" id="sheet" hidden><div class="sheet" id="sheetBody" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+(function(){
+'use strict';
+
+/* Встроенная копия salon.json для демо-режима. В боевом режиме каталог приходит с сервера. */
+var DEMO_SALON={"name":"Полдень","tagline":"Студия красоты","about":"Небольшая студия на шесть мастеров. На каждую запись закладываем время с запасом, чтобы вы не ждали в холле и никто никуда не торопился.","address":"ул. Садовая, 14, вход со двора","phone":"+7 900 000-00-00","map_url":"","tz":"Europe/Moscow","open":"10:00","close":"21:00","slot_step":30,"lead_minutes":60,"horizon_days":21,"cancel_minutes":120,"max_active":3,"categories":[{"id":"hair","name":"Волосы"},{"id":"nails","name":"Ногти"},{"id":"brows","name":"Брови и ресницы"},{"id":"face","name":"Лицо"}],"services":[{"id":"cut","cat":"hair","name":"Стрижка с укладкой","min":60,"price":2800,"desc":"Консультация, мытьё, стрижка и укладка феном","repeat_days":45,"popular":true},{"id":"mens","cat":"hair","name":"Мужская стрижка","min":45,"price":1900,"desc":"Машинка и ножницы, мытьё, укладка","repeat_days":30},{"id":"color","cat":"hair","name":"Окрашивание в один тон","min":150,"price":6500,"from":true,"desc":"Цена зависит от длины и густоты волос","repeat_days":40,"popular":true},{"id":"complex","cat":"hair","name":"Сложное окрашивание","min":240,"price":12000,"from":true,"desc":"Аиртач, шатуш, балаяж. Перед записью лучше прийти на консультацию"},{"id":"styling","cat":"hair","name":"Укладка","min":45,"price":2000,"desc":"Мытьё и укладка феном, локоны или гладкость"},{"id":"care","cat":"hair","name":"Уход и восстановление","min":60,"price":3500,"desc":"Подбираем состав под тип волос, в конце укладка"},{"id":"mani_gel","cat":"nails","name":"Маникюр с покрытием гель-лаком","min":90,"price":2600,"desc":"Комбинированный маникюр, выравнивание, однотонное покрытие","repeat_days":21,"popular":true},{"id":"mani","cat":"nails","name":"Маникюр без покрытия","min":60,"price":1600,"desc":"Комбинированный маникюр и уход за кожей рук","repeat_days":21},{"id":"pedi","cat":"nails","name":"Педикюр с покрытием","min":90,"price":3200,"desc":"Обработка стоп и пальцев, покрытие гель-лаком","repeat_days":35},{"id":"brows","cat":"brows","name":"Коррекция и окрашивание бровей","min":45,"price":1500,"desc":"Форма под черты лица, краска или хна","repeat_days":28,"popular":true},{"id":"brow_lam","cat":"brows","name":"Ламинирование бровей","min":60,"price":2400,"desc":"Укладка волосков, окрашивание и коррекция","repeat_days":42},{"id":"lash_lam","cat":"brows","name":"Ламинирование ресниц","min":75,"price":2800,"desc":"Изгиб, окрашивание и питающий состав","repeat_days":42},{"id":"clean","cat":"face","name":"Комбинированная чистка лица","min":90,"price":4200,"desc":"Ультразвук и ручная чистка, успокаивающая маска","repeat_days":30},{"id":"face_care","cat":"face","name":"Уход и массаж лица","min":60,"price":3500,"desc":"Очищение, массаж, маска по типу кожи"}],"masters":[{"id":"alina","name":"Алина Воронцова","role":"Стилист-колорист","about":"Работает с цветом 9 лет, любит мягкие переходы и натуральные оттенки.","services":["cut","color","complex","styling","care"],"work":{"1":["10:00","20:00"],"2":["10:00","20:00"],"3":["10:00","20:00"],"4":["10:00","20:00"],"5":["10:00","20:00"]},"break":["15:00","15:30"]},{"id":"mark","name":"Марк Лебедев","role":"Парикмахер-стилист","about":"Стрижки, которые хорошо лежат без укладки. Мужские и женские.","services":["cut","mens","styling","care"],"work":{"0":["11:00","21:00"],"2":["11:00","21:00"],"3":["11:00","21:00"],"4":["11:00","21:00"],"6":["11:00","21:00"]}},{"id":"darya","name":"Дарья Климова","role":"Мастер маникюра и педикюра","about":"Аккуратная техника и ровное покрытие, которое держится три недели.","services":["mani_gel","mani","pedi"],"work":{"0":["10:00","19:00"],"1":["10:00","19:00"],"2":["10:00","19:00"],"3":["10:00","19:00"],"4":["10:00","19:00"]},"break":["14:00","14:30"]},{"id":"sofia","name":"Софья Ахметова","role":"Мастер маникюра","about":"Принимает по вечерам и в выходные. Сильная сторона: форма и архитектура ногтя.","services":["mani_gel","mani"],"work":{"2":["12:00","21:00"],"3":["12:00","21:00"],"4":["12:00","21:00"],"5":["12:00","21:00"],"6":["12:00","21:00"]}},{"id":"vera","name":"Вера Соколовская","role":"Бровист, мастер по ресницам","about":"Подбирает форму под лицо, а не по трафарету.","services":["brows","brow_lam","lash_lam"],"work":{"1":["10:00","19:00"],"3":["10:00","19:00"],"4":["10:00","19:00"],"5":["10:00","19:00"],"6":["10:00","19:00"]}},{"id":"elena","name":"Елена Громова","role":"Косметолог-эстетист","about":"Бережные чистки и уходы, подробно объясняет домашний уход.","services":["clean","face_care"],"work":{"0":["10:00","18:00"],"1":["10:00","18:00"],"3":["10:00","18:00"],"5":["10:00","18:00"]},"break":["14:00","14:30"]}]};
+
+/* Адрес бэкенда (bot.py). Пустая строка — тот же домен, с которого открыто приложение.
+   Если приложение лежит отдельно, укажите адрес бота: 'https://bot.example.com' */
+var API_URL='';
+var MODE='demo';
+
+/* ---------- Telegram ---------- */
+var tg=(window.Telegram&&window.Telegram.WebApp)||null;
+var inTg=!!(tg&&tg.initData);
+function ver(v){try{return inTg&&tg.isVersionAtLeast(v);}catch(e){return false;}}
+function haptic(kind){
+  if(!ver('6.1')||!tg.HapticFeedback)return;
+  try{
+    if(kind==='ok')tg.HapticFeedback.notificationOccurred('success');
+    else if(kind==='err')tg.HapticFeedback.notificationOccurred('error');
+    else tg.HapticFeedback.selectionChanged();
+  }catch(e){}
+}
+function cssVar(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+function applyTheme(){
+  if(inTg&&tg.colorScheme)document.documentElement.setAttribute('data-theme',tg.colorScheme);
+  try{
+    if(ver('6.1')){tg.setHeaderColor(cssVar('--bg'));tg.setBackgroundColor(cssVar('--bg'));}
+    if(ver('7.10'))tg.setBottomBarColor(cssVar('--surface'));
+  }catch(e){}
+}
+
+/* ---------- Даты, деньги, текст ---------- */
+var DAY=864e5;
+var MONTHS_GEN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+var MONTHS_NOM=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+var WD_FULL=['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'];
+var WD_SHORT=['пн','вт','ср','чт','пт','сб','вс'];
+function parts(iso){var p=iso.split('-');return [+p[0],+p[1],+p[2]];}
+function toNum(iso){var p=parts(iso);return Math.round(Date.UTC(p[0],p[1]-1,p[2])/DAY);}
+function toISO(n){return new Date(n*DAY).toISOString().slice(0,10);}
+function addDays(iso,n){return toISO(toNum(iso)+n);}
+function wd(iso){return (new Date(toNum(iso)*DAY).getUTCDay()+6)%7;}
+function fmtDay(iso){var p=parts(iso);return p[2]+' '+MONTHS_GEN[p[1]-1]+', '+WD_FULL[wd(iso)];}
+function fmtDayRel(iso){
+  if(iso===S.today)return 'сегодня';
+  if(iso===addDays(S.today,1))return 'завтра';
+  var p=parts(iso);return p[2]+' '+MONTHS_GEN[p[1]-1];
+}
+function toMin(s){var p=s.split(':');return +p[0]*60+ +p[1];}
+function hhmm(m){return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
+function price(p,from){return (from?'от ':'')+String(p).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₽';}
+function dur(min){var h=Math.floor(min/60),m=min%60;return (h?h+' ч':'')+(h&&m?' ':'')+(m?m+' мин':'');}
+function plural(n,f){var a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return f[2];if(b>1&&b<5)return f[1];if(b===1)return f[0];return f[2];}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function firstName(full){return String(full||'').split(' ')[0];}
+function initials(full){return String(full||'').split(' ').map(function(w){return w.charAt(0);}).join('').slice(0,2);}
+function deviceNow(){
+  var t=new Date();
+  S.today=toISO(Math.round(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY));
+  S.nowMin=t.getHours()*60+t.getMinutes();
+}
+
+/* ---------- Состояние ---------- */
+var S={salon:null,today:'',nowMin:0,demo:false,demoAdmin:false,me:{isAdmin:false,name:'',phone:''},
+  tab:'book',step:'home',cat:'all',
+  flow:{serviceId:null,masterId:null,date:null,time:null,resched:null,booked:null,skipMaster:false},
+  avail:null,form:{name:'',phone:'',comment:'',forClient:false},
+  my:{upcoming:[],past:[]},myLoaded:false,
+  admin:{date:'',items:null},busy:false,sunDone:false};
+var Api=null;
+var AVA=['#E9D9A6','#C8DDC2','#E6C8BC','#C6D7E4','#DDCBE4','#E7D4B6'];
+
+function svc(id){var a=S.salon.services;for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
+function mst(id){var a=S.salon.masters;for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
+function mastersFor(serviceId){return S.salon.masters.filter(function(m){return m.services.indexOf(serviceId)>=0;});}
+function avaHTML(m){
+  var i=S.salon.masters.indexOf(m);
+  return '<span class="ava" style="background:'+AVA[i%AVA.length]+'" aria-hidden="true">'+esc(initials(m.name))+'</span>';
+}
+
+/* ---------- Сервер ---------- */
+function fail(code){var e=new Error(code);e.code=code;return e;}
+function post(path,body){
+  body=body||{};
+  body.initData=tg?tg.initData:'';
+  return fetch(API_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){
+      return r.json().then(function(j){
+        if(!r.ok||!j.ok)throw fail(j.error||'network');
+        return j;
+      },function(){throw fail('network');});
+    },function(){throw fail('network');});
+}
+var Remote={
+  slots:function(serviceId,exclude){return post('/api/slots',{serviceId:serviceId,exclude:exclude||0}).then(function(j){return j.days;});},
+  me:function(){return post('/api/me');},
+  book:function(d){return post('/api/book',d).then(function(j){return j.booking;});},
+  my:function(){return post('/api/my');},
+  cancel:function(id){return post('/api/cancel',{id:id});},
+  reschedule:function(d){return post('/api/reschedule',d).then(function(j){return j.booking;});},
+  adminDay:function(date){return post('/api/admin/day',{date:date}).then(function(j){return j.items;});},
+  adminCancel:function(id){return post('/api/admin/cancel',{id:id});},
+  block:function(d){return post('/api/admin/block',d);},
+  unblock:function(id){return post('/api/admin/unblock',{id:id});}
+};
+
+/* ---------- Демо-база: общая для приложения и админки ----------
+   Когда сервера нет, записи считаются и хранятся в браузере. Приложение и админка, открытые с одного
+   сайта, видят одни и те же данные: запись из приложения появляется в расписании админки. */
+function demoCore(ctx){
+  var DAYMS=864e5,KEY='polden_demo_v2',SKEY='polden_demo_salon',POOL=60,db=null,cache={},edited;
+  var FIRST=['Мария','Екатерина','Ольга','Наталья','Юлия','Анастасия','Ирина','Татьяна','Светлана','Полина','Ксения','Виктория'];
+  var LAST=['А.','В.','Г.','К.','Л.','М.','Н.','С.'];
+  function num(d){var p=d.split('-');return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/DAYMS);}
+  function iso(n){return new Date(n*DAYMS).toISOString().slice(0,10);}
+  function add(d,n){return iso(num(d)+n);}
+  function wday(d){return (new Date(num(d)*DAYMS).getUTCDay()+6)%7;}
+  function tm(s){var p=s.split(':');return +p[0]*60+ +p[1];}
+  function hm(m){return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
+  function err(code,detail){var e=new Error(code);e.code=code;e.detail=detail;return e;}
+  function cleanPhone(v){
+    var d=String(v||'').replace(/\D/g,'');
+    if(d.length===11&&d.charAt(0)==='8')d='7'+d.slice(1);else if(d.length===10)d='7'+d;
+    return d.length>=11&&d.length<=15?'+'+d:'';
+  }
+  function byId(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null;}
+
+  /* Каталог: встроенный или изменённый в демо-админке */
+  function salon(){
+    if(edited===undefined){edited=null;try{edited=JSON.parse(localStorage.getItem(SKEY));}catch(e){}}
+    return edited||ctx.base;
+  }
+  function publicSalon(){
+    var s=salon(),services=s.services.filter(function(x){return !x.archived;}),ids={};
+    services.forEach(function(x){ids[x.id]=1;});
+    var out={};for(var k in s)out[k]=s[k];
+    out.services=services;
+    out.masters=s.masters.filter(function(m){return !m.archived;}).map(function(m){
+      var c={};for(var k in m)c[k]=m[k];
+      c.services=m.services.filter(function(x){return ids[x];});
+      return c;
+    });
+    return out;
+  }
+  function svc(id){return byId(salon().services,id)||byId(ctx.base.services,id);}
+  function mst(id){return byId(salon().masters,id)||byId(ctx.base.masters,id);}
+  function mastersFor(id){return salon().masters.filter(function(m){return !m.archived&&m.services.indexOf(id)>=0;});}
+
+  function load(){
+    if(db)return db;
+    try{db=JSON.parse(localStorage.getItem(KEY));}catch(e){db=null;}
+    if(!db||!db.items){
+      db={items:[],off:[],next:1000};
+      /* один прошлый визит «свой», чтобы в приложении было что повторить */
+      db.items.push({id:db.next++,status:'active',mine:true,date:add(ctx.today(),-21),start:660,end:750,serviceId:'mani_gel',masterId:'darya',
+        price:2600,clientName:'Вы',phone:'+79001234567',comment:'',source:'app',confirmed:false,rating:null,tg:true});
+    }
+    return db;
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}}
+  function rng(seed){
+    var h=2166136261;
+    for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619);}
+    return function(){h=(h+0x6D2B79F5)|0;var t=h;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
+  }
+  function person(i){
+    var r=rng('client'+i);
+    return {name:FIRST[i%FIRST.length]+' '+LAST[Math.floor(i/FIRST.length)%LAST.length],phone:'+7900'+String(1000000+Math.floor(r()*8999999))};
+  }
+  /* Придуманные записи: одинаковые при каждом открытии, из постоянного круга в 60 клиентов */
+  function seeds(date){
+    if(cache[date])return cache[date];
+    var out=[],w=String(wday(date)),base=ctx.base,step=base.slot_step,past=date<ctx.today();
+    base.masters.forEach(function(m){
+      var work=m.work[w];
+      if(!work)return;
+      var r=rng(date+m.id),n=1+Math.floor(r()*3),a=tm(work[0]),z=tm(work[1]),taken=[];
+      if(m.break)taken.push([tm(m.break[0]),tm(m.break[1])]);
+      for(var i=0;i<n;i++){
+        var s=byId(base.services,m.services[Math.floor(r()*m.services.length)]);
+        var count=Math.floor((z-s.min-a)/step)+1,pos=r(),who=r(),cf=r(),rt=r(),ns=r(),nw=r(),nx=r();
+        if(count<1)continue;
+        var t=a+Math.floor(pos*count)*step;
+        if(taken.some(function(x){return t<x[1]&&t+s.min>x[0];}))continue;
+        taken.push([t,t+s.min]);
+        /* каждый восьмой визит — новый клиент не из постоянного круга */
+        var p=person(nw<0.12?POOL+Math.floor(nx*5000):Math.floor(who*POOL)),missed=past&&ns<0.03;
+        out.push({id:'s-'+date+'-'+m.id+'-'+i,status:missed?'noshow':'active',mine:false,date:date,start:t,end:t+s.min,serviceId:s.id,masterId:m.id,
+          price:s.price,clientName:p.name,phone:p.phone,comment:'',source:who<0.15?'admin':'app',confirmed:cf<0.4,
+          rating:(past&&!missed&&rt<0.55)?(rt<0.38?5:rt<0.5?4:rt<0.54?3:2):null,tg:who>=0.15});
+      }
+    });
+    cache[date]=out;
+    return out;
+  }
+  function items(date,withCancelled){
+    var d=load();
+    return seeds(date).filter(function(x){return d.off.indexOf(x.id)<0;})
+      .concat(d.items.filter(function(x){return x.date===date&&(withCancelled||x.status!=='cancelled');}));
+  }
+  function range(from,to,withCancelled){
+    var out=[];
+    for(var n=num(from);n<=num(to);n++)out=out.concat(items(iso(n),withCancelled));
+    return out;
+  }
+  function find(id){
+    var d=load();
+    if(typeof id==='string'){
+      if(d.off.indexOf(id)>=0)return null;
+      return byId(seeds(id.slice(2,12)),id);
+    }
+    return byId(d.items,id);
+  }
+  /* Придуманную запись перед изменением превращаем в обычную */
+  function own(id){
+    var x=find(id),d=load();
+    if(!x)throw err('not_found');
+    if(typeof id!=='string')return x;
+    var c={};for(var k in x)c[k]=x[k];
+    c.id=d.next++;d.off.push(id);d.items.push(c);
+    return c;
+  }
+  function busy(date,exclude){
+    var map={};
+    items(date).forEach(function(x){
+      if(x.id!==exclude&&(x.status==='active'||x.status==='block'))(map[x.masterId]=map[x.masterId]||[]).push([x.start,x.end]);
+    });
+    return map;
+  }
+  function starts(m,minutes,date,bz,lead){
+    var s=salon(),n=num(date)-num(ctx.today());
+    if(n<0||n>s.horizon_days)return [];
+    var work=m.work[String(wday(date))];
+    if(!work)return [];
+    var a=tm(work[0]),z=tm(work[1]),bs=m.break?tm(m.break[0]):0,be=m.break?tm(m.break[1]):0;
+    var floor=n===0?ctx.nowMin()+(lead===undefined?s.lead_minutes:lead):-1e6,taken=bz[m.id]||[],out=[];
+    for(var t=a;t<=z-minutes;t+=s.slot_step){
+      if(t<floor)continue;
+      if(m.break&&t<be&&t+minutes>bs)continue;
+      if(taken.some(function(x){return t<x[1]&&t+minutes>x[0];}))continue;
+      out.push(t);
+    }
+    return out;
+  }
+  function loadOf(list){return (list||[]).reduce(function(sum,x){return sum+x[1]-x[0];},0);}
+  function pick(serviceId,masterId,date,t,exclude,lead){
+    var s=svc(serviceId);
+    if(!s)throw err('bad_service');
+    var bz=busy(date,exclude);
+    var cands=(!masterId||masterId==='any')?mastersFor(s.id):[mst(masterId)].filter(function(m){return m&&!m.archived;});
+    var free=cands.filter(function(m){return m.services.indexOf(s.id)>=0&&starts(m,s.min,date,bz,lead).indexOf(t)>=0;});
+    if(!free.length)throw err('taken');
+    free.sort(function(x,y){return loadOf(bz[x.id])-loadOf(bz[y.id]);});
+    return {s:s,m:free[0]};
+  }
+  function view(x,admin){
+    var s=svc(x.serviceId)||{},m=mst(x.masterId)||{};
+    var o={id:x.id,kind:x.status==='block'?'block':'booking',status:x.status,date:x.date,time:hm(x.start),end:hm(x.end),
+      serviceId:x.serviceId,service:s.name||'',masterId:x.masterId,master:m.name||'',price:x.price,priceFrom:!!s.from,confirmed:!!x.confirmed};
+    if(admin){o.clientName=x.clientName;o.phone=x.phone;o.comment=x.comment;o.source=x.source;o.rating=x.rating||null;o.tg=!!x.tg;}
+    return o;
+  }
+  function ended(x){return x.date<ctx.today()||(x.date===ctx.today()&&x.end<=ctx.nowMin());}
+  function minutesUntil(x){return (num(x.date)-num(ctx.today()))*1440+x.start-ctx.nowMin();}
+  function adminLead(){return -salon().slot_step;}
+  function key(x){return x.date+hm(x.start);}
+
+  return {
+    salon:salon,publicSalon:publicSalon,
+    slots:function(serviceId,exclude,admin){
+      var s=svc(serviceId),sal=salon(),days={};
+      if(!s)throw err('bad_service');
+      var ms=mastersFor(serviceId);
+      for(var i=0;i<=sal.horizon_days;i++){
+        var date=add(ctx.today(),i),bz=busy(date,exclude),map={};
+        ms.forEach(function(m){starts(m,s.min,date,bz,admin?adminLead():undefined).forEach(function(t){(map[t]=map[t]||[]).push(m.id);});});
+        var keys=Object.keys(map).map(Number).sort(function(a,b){return a-b;});
+        if(keys.length)days[date]=keys.map(function(t){return {t:hm(t),m:map[t]};});
+      }
+      return days;
+    },
+    book:function(d,mine){
+      var data=load(),t=tm(d.time),phone=cleanPhone(d.phone);
+      if(!String(d.name||'').trim())throw err('bad_name');
+      if(!phone)throw err('bad_phone');
+      if(mine&&data.items.filter(function(x){return x.mine&&x.status==='active'&&!ended(x);}).length>=salon().max_active)throw err('limit');
+      var p=pick(d.serviceId,d.masterId,d.date,t,undefined,mine?undefined:adminLead());
+      var x={id:data.next++,status:'active',mine:!!mine,date:d.date,start:t,end:t+p.s.min,serviceId:p.s.id,masterId:p.m.id,price:p.s.price,
+        clientName:String(d.name).trim(),phone:phone,comment:d.comment||'',source:mine?'app':'admin',confirmed:false,rating:null,tg:!!mine};
+      data.items.push(x);save();
+      return view(x,!mine);
+    },
+    listMine:function(){
+      var all=load().items.filter(function(x){return x.mine&&x.status==='active';});
+      return {
+        upcoming:all.filter(function(x){return !ended(x);}).sort(function(a,b){return key(a)<key(b)?-1:1;}).map(function(x){return view(x);}),
+        past:all.filter(ended).sort(function(a,b){return key(a)<key(b)?1:-1;}).slice(0,5).map(function(x){return view(x);})
+      };
+    },
+    mineChecked:function(id){
+      var x=load().items.filter(function(i){return i.id===id&&i.mine&&i.status==='active';})[0];
+      if(!x)throw err('not_found');
+      if(minutesUntil(x)<=0)throw err('past');
+      if(minutesUntil(x)<salon().cancel_minutes)throw err('too_late');
+      return x;
+    },
+    cancelMine:function(id){this.mineChecked(id).status='cancelled';save();return {};},
+    rescheduleMine:function(d){
+      var x=this.mineChecked(d.id),t=tm(d.time),p=pick(x.serviceId,d.masterId||x.masterId,d.date,t,x.id);
+      x.date=d.date;x.start=t;x.end=t+p.s.min;x.masterId=p.m.id;x.confirmed=false;save();
+      return view(x);
+    },
+    day:function(date){
+      return items(date).slice().sort(function(a,b){return a.start-b.start;}).map(function(x){return view(x,true);});
+    },
+    adminCancel:function(id){own(id).status='cancelled';save();return {};},
+    move:function(d){
+      var src=find(d.id);
+      if(!src||src.status!=='active')throw err('not_found');
+      var t=tm(d.time),p=pick(src.serviceId,d.masterId||src.masterId,d.date,t,src.id,adminLead()),x=own(d.id);
+      x.date=d.date;x.start=t;x.end=t+p.s.min;x.masterId=p.m.id;x.confirmed=false;save();
+      return view(x,true);
+    },
+    noshow:function(id,value){
+      var src=find(id);
+      if(!src||(src.status!=='active'&&src.status!=='noshow'))throw err('not_found');
+      if(value&&minutesUntil(src)>0)throw err('not_started');
+      own(id).status=value?'noshow':'active';save();
+      return {};
+    },
+    block:function(d){
+      var data=load(),a=tm(d.from),z=tm(d.to);
+      if(!mst(d.masterId)||z<=a)throw err('bad_time');
+      var conflicts=items(d.date).filter(function(x){return x.status==='active'&&x.masterId===d.masterId&&x.start<z&&x.end>a;}).length;
+      data.items.push({id:data.next++,status:'block',mine:false,date:d.date,start:a,end:z,serviceId:'',masterId:d.masterId,price:0,
+        clientName:d.note||'',phone:'',comment:'',source:'admin',confirmed:false,rating:null,tg:false});
+      save();
+      return {conflicts:conflicts};
+    },
+    unblock:function(id){var data=load();data.items=data.items.filter(function(x){return x.id!==id;});save();return {};},
+    clients:function(q){
+      var today=ctx.today(),all=range(add(today,-180),add(today,salon().horizon_days),true),agg={},out=[];
+      all.filter(function(x){return x.status!=='block'&&x.phone;}).sort(function(a,b){return key(a)<key(b)?-1:1;}).forEach(function(x){
+        var c=agg[x.phone]||(agg[x.phone]={phone:x.phone,name:'',visits:0,spent:0,upcoming:0,cancelled:0,noshow:0,last:'',next:'',tg:false,r:[]});
+        if(x.clientName)c.name=x.clientName;
+        c.tg=c.tg||!!x.tg;
+        if(x.status==='cancelled')c.cancelled++;
+        else if(x.status==='noshow')c.noshow++;
+        else if(ended(x)){c.visits++;c.spent+=x.price;c.last=x.date;if(x.rating)c.r.push(x.rating);}
+        else{c.upcoming++;c.next=c.next||x.date+' '+hm(x.start);}
+      });
+      q=String(q||'').trim().toLowerCase();
+      var digits=q.replace(/\D/g,'');
+      Object.keys(agg).forEach(function(k){
+        var c=agg[k];
+        c.rating=c.r.length?Math.round(c.r.reduce(function(a,b){return a+b;},0)/c.r.length*10)/10:null;
+        delete c.r;
+        if(q&&c.name.toLowerCase().indexOf(q)<0&&!(digits&&c.phone.indexOf(digits)>=0))return;
+        out.push(c);
+      });
+      function rank(c){return c.last>c.next.slice(0,10)?c.last:c.next.slice(0,10);}
+      return out.sort(function(a,b){return rank(a)<rank(b)?1:-1;}).slice(0,300);
+    },
+    clientHistory:function(phone){
+      var today=ctx.today();
+      return range(add(today,-180),add(today,salon().horizon_days),true)
+        .filter(function(x){return x.phone===phone&&x.status!=='block';})
+        .sort(function(a,b){return key(a)<key(b)?1:-1;}).slice(0,40).map(function(x){return view(x,true);});
+    },
+    stats:function(from,to){
+      var sal=salon(),days=[],dayMap={},masters={},services={},ratings=[],phones={};
+      var total={revenue:0,visits:0,planned:0,plannedRevenue:0,cancelled:0,noshow:0};
+      sal.masters.forEach(function(m){masters[m.id]={id:m.id,name:m.name,visits:0,revenue:0,busy:0,work:0};});
+      for(var n=num(from);n<=num(to);n++){
+        var d=iso(n),row={date:d,revenue:0,visits:0,planned:0};
+        days.push(row);dayMap[d]=row;
+        sal.masters.forEach(function(m){
+          var work=m.work[String(wday(d))];
+          if(!work||m.archived)return;
+          masters[m.id].work+=Math.max(0,tm(work[1])-tm(work[0])-(m.break?tm(m.break[1])-tm(m.break[0]):0));
+        });
+      }
+      range(from,to,true).forEach(function(x){
+        var m=masters[x.masterId];
+        if(x.status==='block'){if(m)m.work=Math.max(0,m.work-(x.end-x.start));return;}
+        if(x.status==='cancelled'){total.cancelled++;return;}
+        if(x.status==='noshow'){total.noshow++;return;}
+        if(m)m.busy+=x.end-x.start;
+        if(x.phone)phones[x.phone]=1;
+        if(ended(x)){
+          total.visits++;total.revenue+=x.price;dayMap[x.date].visits++;dayMap[x.date].revenue+=x.price;
+          if(m){m.visits++;m.revenue+=x.price;}
+          var sv=services[x.serviceId]||(services[x.serviceId]={name:(svc(x.serviceId)||{}).name||'Удалённая услуга',count:0,revenue:0});
+          sv.count++;sv.revenue+=x.price;
+          if(x.rating)ratings.push(x.rating);
+        }else{total.planned++;total.plannedRevenue+=x.price;dayMap[x.date].planned+=x.price;}
+      });
+      /* новым считаем клиента, у которого за полгода до периода визитов не было */
+      var before={};
+      range(add(from,-180),add(from,-1)).forEach(function(x){if(x.phone&&x.status!=='block')before[x.phone]=1;});
+      var all=Object.keys(phones),fresh=all.filter(function(p){return !before[p];}).length;
+      var list=Object.keys(masters).map(function(k){return masters[k];}).filter(function(m){return m.work||m.busy;});
+      var busyAll=list.reduce(function(a,m){return a+m.busy;},0),workAll=list.reduce(function(a,m){return a+m.work;},0);
+      return {from:from,to:to,total:total,days:days,masters:list,
+        services:Object.keys(services).map(function(k){return services[k];}).sort(function(a,b){return b.count-a.count;}).slice(0,8),
+        rating:ratings.length?Math.round(ratings.reduce(function(a,b){return a+b;},0)/ratings.length*100)/100:null,ratings:ratings.length,
+        clients:{all:all.length,'new':fresh,returning:all.length-fresh},load:workAll?Math.round(busyAll/workAll*1000)/1000:0};
+    },
+    saveSalon:function(s){
+      function need(v,what){if(!String(v||'').trim())throw err('bad_salon','Заполните поле «'+what+'».');}
+      function span(a,what){if(!a||a.length!==2||!(tm(a[0])<tm(a[1])))throw err('bad_salon',what+': время начала должно быть раньше времени окончания.');}
+      need(s.name,'Название');need(s.address,'Адрес');need(s.phone,'Телефон');span([s.open,s.close],'Часы работы');
+      s.services.forEach(function(x){
+        need(x.name,'Название услуги');
+        if(!(x.min>=15&&x.min<=600)||x.min%5)throw err('bad_salon','Длительность услуги «'+x.name+'»: от 15 до 600 минут, кратно 5.');
+        if(!(x.price>=0))throw err('bad_salon','Цена услуги «'+x.name+'»: укажите число.');
+      });
+      s.masters.forEach(function(m){
+        need(m.name,'Имя мастера');
+        Object.keys(m.work).forEach(function(k){span(m.work[k],'График мастера '+m.name);});
+        if(m.break)span(m.break,'Перерыв мастера '+m.name);
+      });
+      /* услуги и мастеров из стартового набора удалять нельзя: на них ссылаются придуманные записи */
+      ctx.base.services.forEach(function(x){if(!byId(s.services,x.id))throw err('in_use','У этой услуги есть записи. Её нельзя удалить, но можно скрыть от клиентов.');});
+      ctx.base.masters.forEach(function(m){if(!byId(s.masters,m.id))throw err('in_use','У этого мастера есть записи. Его нельзя удалить, но можно скрыть от клиентов.');});
+      edited=JSON.parse(JSON.stringify(s));
+      try{localStorage.setItem(SKEY,JSON.stringify(edited));}catch(e){}
+      return edited;
+    },
+    reset:function(){
+      try{localStorage.removeItem(KEY);localStorage.removeItem(SKEY);}catch(e){}
+      db=null;edited=null;cache={};
+    }
+  };
+}
+
+
+/* ---------- Демо-режим: тот же интерфейс, что у сервера, поверх демо-базы ---------- */
+var Demo=(function(){
+  var core=null;
+  function C(){return core||(core=demoCore({base:DEMO_SALON,today:function(){return S.today;},nowMin:function(){return S.nowMin;}}));}
+  function wrap(fn){
+    return function(){
+      var args=arguments;
+      return new Promise(function(res,rej){
+        setTimeout(function(){try{res(fn.apply(null,args));}catch(e){rej(e);}},160);
+      });
+    };
+  }
+  return {
+    core:C,
+    slots:wrap(function(serviceId,exclude){return C().slots(serviceId,exclude||undefined,false);}),
+    me:wrap(function(){return {isAdmin:S.demoAdmin,name:S.me.name||'',phone:S.me.phone||''};}),
+    book:wrap(function(d){return C().book(d,!d.forClient);}),
+    my:wrap(function(){return C().listMine();}),
+    cancel:wrap(function(id){return C().cancelMine(id);}),
+    reschedule:wrap(function(d){return C().rescheduleMine(d);}),
+    adminDay:wrap(function(date){return C().day(date);}),
+    adminCancel:wrap(function(id){return C().adminCancel(id);}),
+    block:wrap(function(d){return C().block(d);}),
+    unblock:wrap(function(id){return C().unblock(id);})
+  };
+})();
+
+/* ---------- Сообщения об ошибках ---------- */
+function errorText(code){
+  var s=S.salon;
+  return ({
+    taken:'Это время только что заняли. Выберите другое.',
+    limit:'У вас уже '+s.max_active+' '+plural(s.max_active,['предстоящая запись','предстоящие записи','предстоящих записей'])+'. Чтобы добавить новую, отмените одну из них.',
+    too_late:'До визита меньше '+dur(s.cancel_minutes)+'. Чтобы изменить запись, позвоните: '+s.phone,
+    past:'Этот визит уже начался или прошёл.',
+    bad_phone:'Проверьте номер телефона.',
+    bad_name:'Укажите имя.',
+    not_found:'Запись не найдена. Возможно, её уже отменили.',
+    forbidden:'Это действие доступно только администратору.',
+    bad_init_data:'Сессия устарела. Закройте приложение и откройте его заново.',
+    network:'Нет связи с салоном. Проверьте интернет и повторите.'
+  })[code]||'Не получилось. Попробуйте ещё раз.';
+}
+var toastTimer=null;
+function toast(msg){
+  var el=$('#toast');
+  el.textContent=msg;el.hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.hidden=true;},3800);
+}
+function oops(e){haptic('err');toast(errorText(e&&e.code));}
+
+/* ---------- Свободное время в текущем сценарии ---------- */
+function slotsFor(date){
+  var list=(S.avail&&S.avail[date])||[],mid=S.flow.masterId;
+  if(!mid||mid==='any')return list;
+  return list.filter(function(x){return x.m.indexOf(mid)>=0;});
+}
+function nearest(masterId){
+  if(!S.avail)return null;
+  var dates=Object.keys(S.avail).sort();
+  for(var i=0;i<dates.length;i++){
+    var list=S.avail[dates[i]];
+    for(var j=0;j<list.length;j++){
+      if(masterId==='any'||list[j].m.indexOf(masterId)>=0)return {date:dates[i],t:list[j].t};
+    }
+  }
+  return null;
+}
+function firstDateWithSlots(){
+  var dates=Object.keys(S.avail||{}).sort();
+  for(var i=0;i<dates.length;i++)if(slotsFor(dates[i]).length)return dates[i];
+  return null;
+}
+function loadSlots(){
+  S.avail=null;
+  var serviceId=S.flow.serviceId;
+  return Api.slots(serviceId,S.flow.resched?S.flow.resched.id:0).then(function(days){
+    if(S.flow.serviceId!==serviceId)return;
+    S.avail=days;
+    if(!S.flow.date||!slotsFor(S.flow.date).length)S.flow.date=firstDateWithSlots();
+    render();
+  }).catch(function(e){oops(e);S.step='service';render();});
+}
+
+/* ---------- Экраны ---------- */
+function $(s){return document.querySelector(s);}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+
+function arcSVG(){
+  var s=S.salon,open=toMin(s.open),close=toMin(s.close);
+  var isOpen=S.nowMin>=open&&S.nowMin<close;
+  return '<svg class="arc" viewBox="0 0 320 168" aria-hidden="true">'+
+    '<path class="path" d="M30 140 A130 112 0 0 1 290 140"/>'+
+    '<line class="ground" x1="12" y1="140" x2="308" y2="140"/>'+
+    '<circle class="sun'+(isOpen?'':' off')+'" id="sun" r="9" cx="30" cy="140"/>'+
+    '<text x="30" y="160" text-anchor="middle">'+s.open+'</text><text x="290" y="160" text-anchor="middle">'+s.close+'</text></svg>';
+}
+function sunTarget(){
+  var open=toMin(S.salon.open),close=toMin(S.salon.close);
+  return Math.max(0,Math.min(1,(S.nowMin-open)/(close-open)));
+}
+function placeSun(f){
+  var el=$('#sun');
+  if(!el)return;
+  el.setAttribute('cx',(160-130*Math.cos(f*Math.PI)).toFixed(1));
+  el.setAttribute('cy',(140-112*Math.sin(f*Math.PI)).toFixed(1));
+}
+/* Единственная анимация при загрузке: солнце поднимается по дуге рабочего дня до текущего времени */
+function moveSun(){
+  var target=sunTarget();
+  var still=S.sunDone||!window.requestAnimationFrame||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  S.sunDone=true;
+  if(still||target===0)return placeSun(target);
+  var t0=null;
+  function frame(ts){
+    if(t0===null)t0=ts;
+    var k=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-k,3);
+    placeSun(target*e);
+    if(k<1)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function openText(){
+  var s=S.salon,open=toMin(s.open),close=toMin(s.close);
+  if(S.nowMin<open)return 'Сегодня откроемся в '+s.open;
+  if(S.nowMin<close)return 'Сегодня открыто до '+s.close;
+  return 'Уже закрыто. Завтра работаем с '+s.open;
+}
+function svcRow(s){
+  return '<button class="row" data-act="pick-service" data-id="'+s.id+'"><span class="row-main"><b>'+esc(s.name)+'</b><span>'+esc(s.desc||'')+'</span></span>'+
+    '<span class="row-side"><b>'+price(s.price,s.from)+'</b><span>'+dur(s.min)+'</span></span></button>';
+}
+
+function viewHome(){
+  var s=S.salon,h='';
+  if(S.demo)h+='<p class="demo">Пробные записи хранятся в браузере. Реальные визиты и сообщения в Telegram не создаются.</p>';
+  h+='<section class="hero"><p class="hero-tag">'+esc(s.tagline)+'</p>'+arcSVG()+'<h1 class="brand">'+esc(s.name)+'</h1></section>'+
+    '<p class="hero-open" style="text-align:center">'+openText()+'</p>';
+  var next=S.my.upcoming[0];
+  if(next){
+    h+='<button class="next" data-act="tab" data-tab="my"><span class="next-k">Ваша ближайшая запись</span>'+
+      '<span class="next-v">'+cap(fmtDayRel(next.date))+' в '+next.time+'</span>'+
+      '<span class="next-s">'+esc(next.service)+', мастер '+esc(firstName(next.master))+'</span></button>';
+  }
+  h+='<button class="primary" data-act="start">Записаться</button>';
+  var popular=s.services.filter(function(x){return x.popular;});
+  if(popular.length){
+    h+='<section class="block"><h2>Часто выбирают</h2><div class="list">'+popular.map(svcRow).join('')+'</div>'+
+      '<button class="link" data-act="start">Все услуги</button></section>';
+  }
+  return h;
+}
+
+function viewService(){
+  var s=S.salon,h='<div class="chips" role="group" aria-label="Раздел">';
+  h+='<button class="chip" data-act="cat" data-id="all" aria-pressed="'+(S.cat==='all')+'">Все</button>';
+  s.categories.forEach(function(c){
+    h+='<button class="chip" data-act="cat" data-id="'+c.id+'" aria-pressed="'+(S.cat===c.id)+'">'+esc(c.name)+'</button>';
+  });
+  h+='</div>';
+  s.categories.forEach(function(c){
+    if(S.cat!=='all'&&S.cat!==c.id)return;
+    h+='<h2 class="cat">'+esc(c.name)+'</h2><div class="list">'+
+      s.services.filter(function(x){return x.cat===c.id;}).map(svcRow).join('')+'</div>';
+  });
+  return h;
+}
+
+function selLine(){
+  var s=svc(S.flow.serviceId);
+  return '<p class="sel">'+esc(s.name)+', '+dur(s.min)+', '+price(s.price,s.from)+'</p>';
+}
+function viewMaster(){
+  var h=selLine();
+  if(!S.avail)return h+'<p class="empty">Смотрим свободное время…</p>';
+  function when(id){
+    var n=nearest(id);
+    return n?'Ближайшее время: '+fmtDayRel(n.date)+', '+n.t:'Нет свободного времени на ближайшие '+S.salon.horizon_days+' '+plural(S.salon.horizon_days,['день','дня','дней']);
+  }
+  h+='<div class="list">';
+  h+='<button class="row" data-act="pick-master" data-id="any"'+(nearest('any')?'':' disabled')+'><span class="ava any" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><circle cx="16.500" cy="10" r="2.5"/><path d="M3.500 19c.6-3 2.800-4.500 5.500-4.500s4.900 1.500 5.500 4.500M15 14.600c2.500-.3 4.600 1 5.300 3.900"/></svg></span>'+
+    '<span class="row-main"><b>Любой свободный мастер</b><span>'+when('any')+'</span></span></button>';
+  mastersFor(S.flow.serviceId).forEach(function(m){
+    h+='<button class="row" data-act="pick-master" data-id="'+m.id+'"'+(nearest(m.id)?'':' disabled')+'>'+avaHTML(m)+
+      '<span class="row-main"><b>'+esc(m.name)+'</b><span>'+esc(m.role)+'</span><span>'+when(m.id)+'</span></span></button>';
+  });
+  return h+'</div>';
+}
+
+function viewTime(){
+  var s=svc(S.flow.serviceId),m=S.flow.masterId&&S.flow.masterId!=='any'?mst(S.flow.masterId):null;
+  var h='<p class="sel">'+esc(s.name)+', '+(m?esc(m.name):'любой свободный мастер')+'</p>';
+  if(!S.avail)return h+'<p class="empty">Смотрим свободное время…</p>';
+  if(!S.flow.date)return h+'<p class="empty">На ближайшие '+S.salon.horizon_days+' '+plural(S.salon.horizon_days,['день','дня','дней'])+' свободного времени нет. Попробуйте выбрать другого мастера или позвоните нам: '+esc(S.salon.phone)+'</p>';
+  var p=parts(S.flow.date);
+  h+='<p class="month">'+MONTHS_NOM[p[1]-1]+'</p><div class="days" id="days">';
+  for(var i=0;i<=S.salon.horizon_days;i++){
+    var d=addDays(S.today,i),w=wd(d),has=slotsFor(d).length>0;
+    h+='<button class="day'+(w>4?' we':'')+'" data-act="pick-date" data-id="'+d+'" aria-pressed="'+(d===S.flow.date)+'" aria-label="'+fmtDay(d)+(has?'':', нет времени')+'"'+(has?'':' disabled')+'>'+
+      '<span>'+(i===0?'сег':WD_SHORT[w])+'</span><b>'+parts(d)[2]+'</b></button>';
+  }
+  h+='</div>';
+  var list=slotsFor(S.flow.date),groups=[['Утро',0,720],['День',720,1020],['Вечер',1020,1440]];
+  groups.forEach(function(g){
+    var part=list.filter(function(x){var t=toMin(x.t);return t>=g[1]&&t<g[2];});
+    if(!part.length)return;
+    h+='<p class="part">'+g[0]+'</p><div class="slots">'+part.map(function(x){
+      return '<button class="slot" data-act="pick-time" data-id="'+x.t+'" aria-pressed="'+(x.t===S.flow.time)+'">'+x.t+'</button>';
+    }).join('')+'</div>';
+  });
+  return h;
+}
+
+function summaryCard(b){
+  /* b: {date,time,end,service,master,price,priceFrom} */
+  return '<div class="card"><p class="card-date">'+cap(fmtDay(b.date))+'</p><p class="card-time">'+b.time+'–'+b.end+'</p>'+
+    '<div class="kv"><div><span>Услуга</span><b>'+esc(b.service)+'</b></div>'+
+    '<div><span>Мастер</span><b>'+esc(b.master)+'</b></div>'+
+    '<div><span>Стоимость</span><b>'+price(b.price,b.priceFrom)+'</b></div></div></div>';
+}
+function draft(){
+  var f=S.flow,s=svc(f.serviceId),m=f.masterId&&f.masterId!=='any'?mst(f.masterId):null,master;
+  if(m)master=m.name;
+  else{
+    var slot=slotsFor(f.date).filter(function(x){return x.t===f.time;})[0];
+    var names=slot?slot.m.map(function(id){return firstName(mst(id).name);}):[];
+    master=names.length===1?mst(slot.m[0]).name:'Любой свободный'+(names.length?': '+names.join(' или '):'');
+  }
+  return {date:f.date,time:f.time,end:hhmm(toMin(f.time)+s.min),service:s.name,master:master,price:s.price,priceFrom:!!s.from};
+}
+function viewConfirm(){
+  var h=summaryCard(draft()),f=S.form;
+  if(S.flow.resched){
+    var old=S.flow.resched;
+    return h+'<p class="note" style="margin-top:14px">Сейчас вы записаны на '+fmtDayRel(old.date)+', '+old.time+'. После переноса это время освободится.</p>';
+  }
+  if(S.me.isAdmin){
+    h+='<label class="check"><input type="checkbox" data-act-change="for-client"'+(f.forClient?' checked':'')+'>Записываю клиента по телефону</label>';
+  }
+  h+='<label class="field"><span>'+(f.forClient?'Имя клиента':'Ваше имя')+'</span><input type="text" data-f="name" autocomplete="given-name" maxlength="60" value="'+esc(f.name)+'"></label>'+
+    '<label class="field"><span>Телефон</span><input type="tel" data-f="phone" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+7 900 000-00-00" value="'+esc(f.phone)+'"></label>';
+  if(!S.demo&&!f.forClient&&ver('6.9')&&tg.requestContact)h+='<button class="inline" data-act="contact">Взять номер из Telegram</button>';
+  h+='<label class="field"><span>Комментарий, если нужно</span><textarea data-f="comment" rows="2" maxlength="300" placeholder="'+(S.demo?'Любой вымышленный комментарий':'Например: пожелания мастеру')+'">'+esc(f.comment)+'</textarea></label>'+
+    (S.demo?'<p class="note" style="margin-top:14px">Введите вымышленные имя и телефон. Подтверждение сохранит запись в этом браузере.</p>':'')+
+    '<p class="note" style="margin-top:14px">Перенести или отменить запись можно в приложении не позже чем за '+dur(S.salon.cancel_minutes)+' до визита.</p>';
+  return h;
+}
+
+function viewDone(){
+  var b=S.flow.booked,moved=S.flow.wasResched,forClient=S.flow.wasForClient;
+  var h='<div class="done"><svg viewBox="0 0 76 76" aria-hidden="true"><circle class="disc" cx="38" cy="38" r="36"/><path class="tick" d="M25 39.500l9 9 17-19"/></svg>'+
+    '<h1>'+(S.demo?(moved?'Пробная запись перенесена':'Пробная запись сохранена'):moved?'Запись перенесена':forClient?'Клиент записан':'Вы записаны')+'</h1>'+
+    '<p class="note">'+(S.demo?'Запись добавлена в демо-расписание этого браузера. Визит не забронирован, бот ничего не отправил.':forClient?'Запись появилась в расписании.':'Бот прислал подтверждение в чат и напомнит о визите за сутки и за два часа.')+'</p>'+
+    summaryCard(b)+'</div>';
+  if(!S.demo&&!forClient)h+='<button class="secondary" data-act="gcal">Добавить в Google Календарь</button>';
+  h+='<button class="secondary" data-act="tab" data-tab="'+(forClient?'admin':'my')+'">'+(forClient?'Открыть расписание':'Мои записи')+'</button>'+
+    '<button class="link" data-act="home" style="display:block;margin:8px auto 0">На главную</button>';
+  return h;
+}
+
+function viewMy(){
+  var h='<h1 class="page-title">Мои записи</h1>';
+  if(!S.myLoaded)return h+'<p class="empty">Загружаем…</p>';
+  if(!S.my.upcoming.length){
+    h+='<p class="empty" style="padding-top:4px">Предстоящих записей нет.</p><button class="primary" data-act="start" style="margin-top:0">Записаться</button>';
+  }
+  S.my.upcoming.forEach(function(b){
+    h+='<div class="card"><p class="card-date">'+cap(fmtDay(b.date))+'</p><p class="card-time">'+b.time+'–'+b.end+'</p>'+
+      '<div class="kv"><div><span>Услуга</span><b>'+esc(b.service)+'</b></div><div><span>Мастер</span><b>'+esc(b.master)+'</b></div>'+
+      '<div><span>Стоимость</span><b>'+price(b.price,b.priceFrom)+'</b></div><div><span>Адрес</span><b>'+esc(S.salon.address)+'</b></div></div>'+
+      (b.confirmed?'<span class="tag">Вы подтвердили визит</span>':'')+
+      '<div class="actions"><button data-act="resched" data-id="'+b.id+'">Перенести</button><button class="warn" data-act="ask-cancel" data-id="'+b.id+'">Отменить</button></div></div>';
+  });
+  if(S.my.past.length){
+    h+='<section class="block"><h2>Прошлые визиты</h2><div class="list">'+S.my.past.map(function(b){
+      return '<div class="row"><span class="row-main"><b>'+esc(b.service)+'</b><span>'+fmtDayRel(b.date)+', мастер '+esc(firstName(b.master))+'</span></span>'+
+        '<button class="link" data-act="repeat" data-id="'+b.id+'">Повторить</button></div>';
+    }).join('')+'</div></section>';
+  }
+  return h;
+}
+
+function viewSalon(){
+  var s=S.salon,tel=s.phone.replace(/[^\d+]/g,'');
+  var h='<h1 class="page-title">'+esc(s.name)+'</h1><p>'+esc(s.about)+'</p>'+
+    '<div class="info" style="margin-top:18px">'+
+    '<div><span>Адрес</span><b>'+esc(s.address)+'</b>'+(s.map_url?'<button data-act="map">Открыть на карте</button>':'')+'</div>'+
+    '<div><span>Часы работы</span><b>Каждый день с '+s.open+' до '+s.close+'</b></div>'+
+    '<div><span>Телефон</span><b>'+esc(s.phone)+'</b><a href="tel:'+esc(tel)+'">Позвонить</a></div></div>'+
+    '<section class="block"><h2>Мастера</h2><div class="list">'+s.masters.map(function(m){
+      return '<div class="row">'+avaHTML(m)+'<span class="row-main"><b>'+esc(m.name)+'</b><span>'+esc(m.role)+'</span><span>'+esc(m.about||'')+'</span></span></div>';
+    }).join('')+'</div></section>';
+  if(S.demo){
+    h+='<section class="block"><h2>Демо-режим</h2><p class="note">Приложение открыто без сервера салона: время и записи считаются на вашем устройстве, чужие записи придуманы.</p>'+
+      '<label class="check"><input type="checkbox" data-act-change="demo-admin"'+(S.demoAdmin?' checked':'')+'>Показать вкладку администратора</label></section>';
+  }
+  return h;
+}
+
+function viewAdmin(){
+  var h='<h1 class="page-title">Расписание</h1><div class="days">';
+  for(var i=0;i<=14;i++){
+    var d=addDays(S.today,i),w=wd(d);
+    h+='<button class="day'+(w>4?' we':'')+'" data-act="admin-date" data-id="'+d+'" aria-pressed="'+(d===S.admin.date)+'" aria-label="'+fmtDay(d)+'">'+
+      '<span>'+(i===0?'сег':WD_SHORT[w])+'</span><b>'+parts(d)[2]+'</b></button>';
+  }
+  h+='</div>';
+  var items=S.admin.items;
+  if(!items)return h+'<p class="empty">Загружаем…</p>';
+  var bookings=items.filter(function(x){return x.kind==='booking';});
+  var total=bookings.reduce(function(sum,x){return sum+x.price;},0);
+  h+='<div class="sum"><b>'+cap(fmtDay(S.admin.date))+'</b><span class="note">'+(bookings.length?bookings.length+' '+plural(bookings.length,['запись','записи','записей'])+', '+price(total):'записей нет')+'</span></div>';
+  items.forEach(function(x){
+    var id=typeof x.id==='string'?"'"+x.id+"'":x.id;
+    if(x.kind==='block'){
+      h+='<div class="adm is-block"><div class="adm-time">'+x.time+'<span>'+x.end+'</span></div><div class="adm-main"><b>Время закрыто, '+esc(firstName(x.master))+'</b>'+
+        (x.clientName?'<span>'+esc(x.clientName)+'</span>':'')+'</div><div class="adm-act"><button data-act="unblock" data-id="'+esc(x.id)+'">Открыть время</button></div></div>';
+      return;
+    }
+    var tel=String(x.phone||'').replace(/[^\d+]/g,'');
+    h+='<div class="adm"><div class="adm-time">'+x.time+'<span>'+x.end+'</span></div><div class="adm-main"><b>'+esc(x.service)+'</b>'+
+      '<span>Мастер: '+esc(firstName(x.master))+'</span><span>'+esc(x.clientName||'Без имени')+(tel?', <a href="tel:'+esc(tel)+'">'+esc(x.phone)+'</a>':'')+'</span>'+
+      (x.comment?'<span>«'+esc(x.comment)+'»</span>':'')+
+      (x.confirmed?'<span class="tag" style="margin-top:4px">Клиент подтвердил визит</span>':'')+
+      (x.source==='admin'?'<span>Записан по телефону</span>':'')+
+      (x.status==='noshow'?'<span>Клиент не пришёл</span>':'')+
+      '</div>'+(x.status==='active'?'<div class="adm-act"><button class="warn" data-act="admin-ask-cancel" data-id="'+esc(x.id)+'">Отменить запись</button></div>':'')+'</div>';
+  });
+  h+='<button class="secondary" data-act="block-form" style="margin-top:18px">Закрыть время у мастера</button>'+
+    '<button class="secondary" data-act="full-admin">Открыть полную админку</button>'+
+    '<p class="note" style="margin-top:12px">Чтобы записать клиента по телефону, откройте вкладку «Запись» и на последнем шаге отметьте «Записываю клиента по телефону».</p>';
+  return h;
+}
+
+var STEP_TITLE={service:'Выберите услугу',master:'Выберите мастера',time:'Дата и время',confirm:'Проверьте запись'};
+var STEP_ORDER=['service','master','time','confirm'];
+function inFlow(){return S.tab==='book'&&STEP_ORDER.indexOf(S.step)>=0;}
+
+function render(){
+  var flow=inFlow(),view=$('#view'),h;
+  if(S.tab==='my')h=viewMy();
+  else if(S.tab==='salon')h=viewSalon();
+  else if(S.tab==='admin')h=viewAdmin();
+  else h=({home:viewHome,service:viewService,master:viewMaster,time:viewTime,confirm:viewConfirm,done:viewDone})[S.step]();
+  view.innerHTML=h;
+
+  $('#bar').hidden=!flow;
+  $('#steps').hidden=!flow||!!S.flow.resched;
+  if(flow){
+    $('#barTitle').textContent=S.flow.resched?(S.step==='time'?'Новое время':'Проверьте перенос'):STEP_TITLE[S.step];
+    var idx=STEP_ORDER.indexOf(S.step);
+    $$('#steps i').forEach(function(el,i){el.className=i<=idx?'on':'';});
+  }
+  var cta=S.tab==='book'&&S.step==='confirm';
+  $('#cta').hidden=!cta;
+  $('#app').className='app'+(cta?' has-cta':'');
+  if(cta){
+    var b=$('#ctaBtn');
+    b.disabled=S.busy;
+    b.textContent=S.busy?'Секунду…':S.flow.resched?'Перенести запись':S.demo?'Сохранить пробную запись':'Записаться';
+  }
+  $('#tabs').hidden=flow;
+  $('#adminTab').hidden=!S.me.isAdmin;
+  $$('.tab').forEach(function(t){
+    if(t.getAttribute('data-tab')===S.tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
+  });
+  if(ver('6.1')&&tg.BackButton){try{if(flow||!$('#sheet').hidden)tg.BackButton.show();else tg.BackButton.hide();}catch(e){}}
+  if(S.tab==='book'&&S.step==='home')moveSun();
+  if(S.tab==='book'&&S.step==='time'){
+    var sel=document.querySelector('.day[aria-pressed="true"]');
+    if(sel&&sel.scrollIntoView)try{sel.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}
+  }
+}
+function go(step){S.step=step;render();window.scrollTo(0,0);}
+
+/* ---------- Действия ---------- */
+function resetFlow(){S.flow={serviceId:null,masterId:null,date:null,time:null,resched:null,booked:null,skipMaster:false};S.avail=null;}
+function startFlow(){S.tab='book';resetFlow();fillForm();go('service');}
+function fillForm(){S.form={name:S.me.name||'',phone:S.me.phone||'',comment:'',forClient:false};}
+function pickService(id,masterId){
+  var s=svc(id);
+  if(!s)return;
+  S.tab='book';
+  S.flow.serviceId=id;S.flow.date=null;S.flow.time=null;
+  var ms=mastersFor(id);
+  S.flow.skipMaster=ms.length===1;
+  if(masterId&&mst(masterId)&&mst(masterId).services.indexOf(id)>=0){S.flow.masterId=masterId;go('time');}
+  else if(S.flow.skipMaster){S.flow.masterId=ms[0].id;go('time');}
+  else{S.flow.masterId=null;go('master');}
+  loadSlots();
+}
+function back(){
+  if(!$('#sheet').hidden)return closeSheet();
+  if(!inFlow())return;
+  haptic();
+  if(S.flow.resched){
+    if(S.step==='confirm')return go('time');
+    resetFlow();S.tab='my';return go('home');
+  }
+  if(S.step==='confirm')return go('time');
+  if(S.step==='time')return go(S.flow.skipMaster?'service':'master');
+  if(S.step==='master')return go('service');
+  resetFlow();go('home');
+}
+function loadMy(){
+  return Api.my().then(function(r){S.my=r;S.myLoaded=true;render();}).catch(function(e){S.myLoaded=true;oops(e);render();});
+}
+function loadAdmin(){
+  S.admin.items=null;
+  var date=S.admin.date;
+  return Api.adminDay(date).then(function(items){if(S.admin.date===date){S.admin.items=items;render();}})
+    .catch(function(e){S.admin.items=[];oops(e);render();});
+}
+function showTab(tab){
+  if(tab==='admin'&&!S.me.isAdmin)tab='book';
+  S.tab=tab;
+  if(tab==='book'&&S.step==='done'){resetFlow();S.step='home';}
+  render();window.scrollTo(0,0);haptic();
+  if(tab==='my')loadMy();
+  if(tab==='admin'){if(!S.admin.date)S.admin.date=S.today;loadAdmin();}
+}
+function submit(){
+  if(S.busy)return;
+  var f=S.flow;
+  function finish(p,moved){
+    S.busy=true;render();
+    p.then(function(b){
+      S.busy=false;
+      f.booked=b;f.wasResched=moved;f.wasForClient=!moved&&S.form.forClient;
+      S.myLoaded=false;S.admin.items=null;
+      haptic('ok');go('done');
+      Api.my().then(function(r){S.my=r;S.myLoaded=true;}).catch(function(){});
+    }).catch(function(e){
+      S.busy=false;oops(e);
+      if(e&&e.code==='taken'){f.time=null;S.step='time';render();loadSlots();}
+      else render();
+    });
+  }
+  if(f.resched)return finish(Api.reschedule({id:f.resched.id,masterId:f.masterId,date:f.date,time:f.time}),true);
+  var name=S.form.name.trim(),phone=S.form.phone.trim();
+  if(!name)return oops({code:'bad_name'});
+  if(phone.replace(/\D/g,'').length<10)return oops({code:'bad_phone'});
+  var data={serviceId:f.serviceId,masterId:f.masterId||'any',date:f.date,time:f.time,name:name,phone:phone,comment:S.form.comment.trim(),forClient:S.form.forClient};
+  function send(){finish(Api.book(data),false);}
+  /* Просим разрешение писать в чат, иначе бот не сможет прислать подтверждение и напоминания */
+  if(!S.demo&&!data.forClient&&ver('6.9')&&tg.requestWriteAccess){
+    try{tg.requestWriteAccess(function(){send();});}catch(e){send();}
+  }else send();
+}
+function askContact(){
+  try{
+    tg.requestContact(function(shared){
+      if(!shared){toast('Номер не передан. Его можно ввести вручную.');return;}
+      var tries=0;
+      (function poll(){
+        Api.me().then(function(me){
+          if(me.phone){
+            S.me.phone=me.phone;S.form.phone=me.phone;
+            var el=document.querySelector('[data-f="phone"]');
+            if(el)el.value=me.phone;
+          }else if(++tries<6)setTimeout(poll,800);
+        }).catch(function(){});
+      })();
+    });
+  }catch(e){toast('Не получилось взять номер. Введите его вручную.');}
+}
+function findMy(id){
+  return S.my.upcoming.concat(S.my.past).filter(function(b){return String(b.id)===String(id);})[0];
+}
+function openSheet(html){$('#sheetBody').innerHTML=html;$('#sheet').hidden=false;render();}
+function closeSheet(){$('#sheet').hidden=true;render();}
+function parseId(v){return /^\d+$/.test(v)?+v:v;}
+function openLink(url){
+  try{if(inTg&&tg.openLink)return tg.openLink(url);}catch(e){}
+  try{window.open(url,'_blank','noopener');}catch(e){}
+}
+function gcalUrl(b){
+  var s=S.salon,d=b.date.replace(/-/g,'');
+  function stamp(t){return d+'T'+t.replace(':','')+'00';}
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(b.service+', «'+s.name+'»')+
+    '&dates='+stamp(b.time)+'/'+stamp(b.end)+'&ctz='+encodeURIComponent(s.tz||'')+
+    '&location='+encodeURIComponent(s.address)+'&details='+encodeURIComponent('Мастер: '+b.master+'. Телефон салона: '+s.phone);
+}
+function timeOptions(selected){
+  var s=S.salon,out='';
+  for(var t=toMin(s.open);t<=toMin(s.close);t+=s.slot_step){
+    out+='<option'+(hhmm(t)===selected?' selected':'')+'>'+hhmm(t)+'</option>';
+  }
+  return out;
+}
+
+var ACT={
+  tab:function(el){showTab(el.getAttribute('data-tab'));},
+  back:back,
+  home:function(){resetFlow();S.tab='book';go('home');},
+  start:function(){haptic();startFlow();},
+  cat:function(el){S.cat=el.getAttribute('data-id');haptic();render();},
+  'pick-service':function(el){haptic();if(S.step==='home'){resetFlow();fillForm();}pickService(el.getAttribute('data-id'));},
+  'pick-master':function(el){haptic();S.flow.masterId=el.getAttribute('data-id');S.flow.time=null;S.flow.date=firstDateWithSlots();go('time');},
+  'pick-date':function(el){haptic();S.flow.date=el.getAttribute('data-id');S.flow.time=null;render();},
+  'pick-time':function(el){haptic();S.flow.time=el.getAttribute('data-id');go('confirm');},
+  submit:submit,
+  contact:askContact,
+  gcal:function(){if(S.flow.booked)openLink(gcalUrl(S.flow.booked));},
+  map:function(){openLink(S.salon.map_url);},
+  resched:function(el){
+    var b=findMy(el.getAttribute('data-id'));
+    if(!b)return;
+    resetFlow();
+    S.tab='book';S.flow.resched=b;S.flow.serviceId=b.serviceId;S.flow.masterId=b.masterId;
+    go('time');loadSlots();
+  },
+  repeat:function(el){
+    var b=findMy(el.getAttribute('data-id'));
+    if(!b||!svc(b.serviceId))return startFlow();
+    resetFlow();fillForm();pickService(b.serviceId,b.masterId);
+  },
+  'ask-cancel':function(el){
+    var b=findMy(el.getAttribute('data-id'));
+    if(!b)return;
+    openSheet('<h2>Отменить запись?</h2><p>'+cap(fmtDay(b.date))+', '+b.time+'. '+esc(b.service)+'.</p>'+
+      '<button class="danger-btn" data-act="do-cancel" data-id="'+esc(b.id)+'" style="margin-top:18px">Отменить запись</button>'+
+      '<button class="secondary" data-act="close-sheet">Оставить</button>');
+  },
+  'do-cancel':function(el){
+    var id=parseId(el.getAttribute('data-id'));
+    el.disabled=true;
+    Api.cancel(id).then(function(){closeSheet();haptic('ok');toast('Запись отменена');loadMy();})
+      .catch(function(e){closeSheet();oops(e);});
+  },
+  'close-sheet':closeSheet,
+  'admin-date':function(el){haptic();S.admin.date=el.getAttribute('data-id');render();loadAdmin();},
+  'admin-ask-cancel':function(el){
+    var id=el.getAttribute('data-id');
+    var x=(S.admin.items||[]).filter(function(i){return String(i.id)===id;})[0];
+    if(!x)return;
+    openSheet('<h2>Отменить запись клиента?</h2><p>'+x.time+', '+esc(x.service)+'. '+esc(x.clientName||'')+'</p>'+
+      '<p class="note" style="margin-top:8px">'+(x.source==='admin'?'Клиент записан по телефону, предупредите его сами.':'Бот сообщит клиенту об отмене и предложит выбрать другое время.')+'</p>'+
+      '<button class="danger-btn" data-act="admin-do-cancel" data-id="'+esc(id)+'" style="margin-top:18px">Отменить запись</button>'+
+      '<button class="secondary" data-act="close-sheet">Оставить</button>');
+  },
+  'admin-do-cancel':function(el){
+    el.disabled=true;
+    Api.adminCancel(parseId(el.getAttribute('data-id'))).then(function(){closeSheet();haptic('ok');toast('Запись отменена');loadAdmin();})
+      .catch(function(e){closeSheet();oops(e);});
+  },
+  'block-form':function(){
+    var s=S.salon;
+    openSheet('<h2>Закрыть время</h2><p class="note">'+cap(fmtDay(S.admin.date))+'. На закрытое время клиенты записаться не смогут.</p>'+
+      '<label class="field"><span>Мастер</span><select id="blkMaster">'+s.masters.map(function(m){return '<option value="'+m.id+'">'+esc(m.name)+'</option>';}).join('')+'</select></label>'+
+      '<div class="field-row"><label class="field"><span>С</span><select id="blkFrom">'+timeOptions(s.open)+'</select></label>'+
+      '<label class="field"><span>До</span><select id="blkTo">'+timeOptions(s.close)+'</select></label></div>'+
+      '<label class="field"><span>Причина, если нужно</span><input type="text" id="blkNote" maxlength="80" placeholder="Например: обучение"></label>'+
+      '<button class="primary" data-act="do-block">Закрыть время</button><button class="secondary" data-act="close-sheet">Не закрывать</button>');
+  },
+  'do-block':function(el){
+    var d={masterId:$('#blkMaster').value,date:S.admin.date,from:$('#blkFrom').value,to:$('#blkTo').value,note:$('#blkNote').value.trim()};
+    if(toMin(d.to)<=toMin(d.from))return toast('Время окончания должно быть позже начала.');
+    el.disabled=true;
+    Api.block(d).then(function(r){
+      closeSheet();haptic('ok');
+      toast(r&&r.conflicts?'Время закрыто. На него уже есть '+r.conflicts+' '+plural(r.conflicts,['запись','записи','записей'])+': перенесите или отмените вручную.':'Время закрыто');
+      loadAdmin();
+    }).catch(function(e){el.disabled=false;oops(e);});
+  },
+  'full-admin':function(){window.location.href=S.demo?'polden-admin.html':API_URL+'/admin';},
+  unblock:function(el){
+    Api.unblock(parseId(el.getAttribute('data-id'))).then(function(){toast('Время снова открыто');loadAdmin();}).catch(oops);
+  }
+};
+
+function bind(){
+  document.addEventListener('click',function(e){
+    if(e.target.id==='sheet')return closeSheet();
+    var el=e.target.closest('[data-act]');
+    if(!el||el.disabled)return;
+    var fn=ACT[el.getAttribute('data-act')];
+    if(fn)fn(el);
+  });
+  document.addEventListener('input',function(e){
+    var f=e.target.getAttribute&&e.target.getAttribute('data-f');
+    if(f)S.form[f]=e.target.value;
+  });
+  document.addEventListener('change',function(e){
+    var a=e.target.getAttribute&&e.target.getAttribute('data-act-change');
+    if(a==='for-client'){
+      S.form.forClient=e.target.checked;
+      S.form.name=e.target.checked?'':(S.me.name||'');
+      S.form.phone=e.target.checked?'':(S.me.phone||'');
+      render();
+    }else if(a==='demo-admin'){
+      S.demoAdmin=e.target.checked;S.me.isAdmin=e.target.checked;
+      render();
+      if(e.target.checked)toast('Появилась вкладка «Расписание»');
+    }
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)return;
+    if(S.demo)deviceNow();
+    if(S.tab==='my')loadMy();
+    else if(S.tab==='admin')loadAdmin();
+    else if(S.step==='home')render();
+  });
+  if(ver('6.1')&&tg.BackButton){try{tg.BackButton.onClick(back);}catch(e){}}
+}
+
+function param(name){
+  var m=new RegExp('[?&]'+name+'=([^&#]*)').exec(window.location.search||'');
+  return m?decodeURIComponent(m[1]):'';
+}
+function begin(){
+  document.body.classList.remove('loading');
+  fillForm();
+  var tab=param('tab'),service=param('service');
+  render();
+  Api.my().then(function(r){S.my=r;S.myLoaded=true;if(S.tab!=='book'||S.step==='home')render();}).catch(function(){});
+  if(service&&svc(service)){resetFlow();pickService(service);}
+  else if(tab==='my'||tab==='salon'||tab==='admin')showTab(tab);
+}
+function startDemo(){
+  S.demo=true;Api=Demo;
+  deviceNow();
+  S.salon=Demo.core().publicSalon();
+  begin();
+}
+function init(){
+  if(tg){
+    try{
+      tg.ready();tg.expand();
+      if(ver('7.7'))tg.disableVerticalSwipes();
+      tg.onEvent('themeChanged',applyTheme);
+    }catch(e){}
+  }
+  applyTheme();
+  bind();
+  if(MODE==='demo')return startDemo();
+  function unavailable(outside){
+    document.body.classList.remove('loading');
+    $('#tabs').hidden=true;
+    $('#view').innerHTML='<section style="padding:18vh 0 24px"><p>ПОЛДЕНЬ / ЗАПИСЬ</p>'+
+      '<h1>'+(outside?'Откройте запись в Telegram':'Не удалось загрузить запись')+'</h1>'+
+      '<p style="margin:12px 0 24px">'+(outside?'Откройте чат с ботом и нажмите «Записаться».':'Проверьте интернет и попробуйте снова. Если Telegram давно открыт, закройте и откройте приложение.')+'</p>'+
+      (outside?'<a href="https://t.me/poldennnnn_bot">Перейти к боту →</a>':'<button class="primary" type="button">Обновить</button>')+'</section>';
+    if(!outside)$('#view button').addEventListener('click',function(){location.reload();});
+  }
+  if(!inTg)return unavailable(true);
+  var done=false;
+  function failed(){if(done)return;done=true;clearTimeout(timer);unavailable(false);}
+  var timer=setTimeout(failed,8000);
+  fetch(API_URL+'/api/catalog').then(function(r){
+    if(!r.ok)throw new Error('catalog');return r.json();
+  }).then(function(j){
+    if(done)return;
+    if(!j||!j.salon||!Array.isArray(j.salon.services))throw new Error('catalog');
+    S.salon=j.salon;S.today=j.salon.today;S.nowMin=j.salon.nowMin;Api=Remote;
+    return Api.me().then(function(me){
+      if(done)return;
+      done=true;clearTimeout(timer);S.me=me;begin();
+    });
+  }).catch(failed);
+}
+init();
+})();
+</script>
+</body>
+</html>
